@@ -1,0 +1,108 @@
+type: object
+description: Detailbeschreibung einer einzelnen qualifizierten Aufholjagd (Comeback) eines Teams innerhalb einer Partie.
+required:
+  - team
+  - isHomeTeam
+  - pointsBehind
+  - cutDownTo
+  - pointsRecovered
+  - leadTaken
+  - tiedGame
+  - startPeriod
+  - startTimeRemainingSeconds
+  - endPeriod
+  - endTimeRemainingSeconds
+  - timeNeededSeconds
+  - timeBeforeEndSeconds
+  - pacePointsPerMinute
+  - startScore
+  - endScore
+  - spansMultiplePeriods
+  - rawScore
+properties:
+  team:
+    $ref: '../../../common/schemas/TeamAbbreviation.yaml'
+  isHomeTeam:
+    type: boolean
+    description: Gibt an, ob die aufholende Mannschaft das Heimteam war.
+    example: false
+  pointsBehind:
+    type: integer
+    minimum: 1
+    description: Maximaler Punkterückstand zu Beginn der Aufholjagd.
+    example: 18
+  cutDownTo:
+    type: integer
+    description: Minimaler verbleibender Punkterückstand am Ende der Aufholjagd (0 = Ausgleich, negativ = Führung übernommen).
+    example: -1
+  pointsRecovered:
+    type: integer
+    minimum: 1
+    description: Aufgeholte Punkte (pointsBehind - cutDownTo).
+    example: 19
+  leadTaken:
+    type: boolean
+    description: Gibt an, ob das Team durch die Aufholjagd die Führung übernommen hat (cutDownTo < 0).
+    example: true
+  tiedGame:
+    type: boolean
+    description: Gibt an, ob das Team durch die Aufholjagd ausgeglichen hat (cutDownTo == 0).
+    example: false
+  startPeriod:
+    type: integer
+    minimum: 1
+    description: Spielabschnitt am tiefsten Rückstandspunkt (1-4 regulär, 5+ OT).
+    example: 3
+  startTimeRemainingSeconds:
+    type: number
+    format: double
+    minimum: 0
+    description: Verbleibende Zeit im Start-Spielabschnitt in Sekunden.
+    example: 312.0
+  endPeriod:
+    type: integer
+    minimum: 1
+    description: Spielabschnitt am Ende der Aufholjagd (1-4 regulär, 5+ OT).
+    example: 4
+  endTimeRemainingSeconds:
+    type: number
+    format: double
+    minimum: 0
+    description: Verbleibende Zeit im End-Spielabschnitt in Sekunden.
+    example: 90.0
+  timeNeededSeconds:
+    type: number
+    format: double
+    minimum: 1
+    description: Benötigte Spielzeit für die Aufholjagd in Sekunden.
+    example: 450.0
+  timeBeforeEndSeconds:
+    type: number
+    format: double
+    minimum: 0
+    description: Verbleibende Spielzeit bis zum Ende der regulären Spielzeit (bzw. der laufenden OT-Periode) am Ende der Aufholjagd in Sekunden.
+    example: 90.0
+  pacePointsPerMinute:
+    type: number
+    format: double
+    minimum: 0
+    description: Aufholtempo in Punkten pro Minute.
+    example: 2.53
+  startScore:
+    type: string
+    description: Spielstand (AWAY-HOME) zu Beginn der Aufholjagd.
+    example: "72-90"
+  endScore:
+    type: string
+    description: Spielstand (AWAY-HOME) am Ende der Aufholjagd.
+    example: "99-98"
+  spansMultiplePeriods:
+    type: boolean
+    description: Gibt an, ob sich die Aufholjagd über mehr als einen Spielabschnitt erstreckt hat.
+    example: true
+  rawScore:
+    type: number
+    format: double
+    minimum: 0
+    description: Ungeklemmter Einzel-Score dieser Aufholjagd vor Gesamt-Aggregation und Deckelung.
+    example: 91.8

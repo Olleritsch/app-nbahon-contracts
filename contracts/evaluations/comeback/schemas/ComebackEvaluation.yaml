@@ -1,0 +1,23 @@
+type: object
+description: Ergebnis der ComebackEvaluation eines Spiels inklusive Spannungs-Score, Rating, strukturierter Zusammenfassung und aller erkannten Aufholjagden.
+required:
+  - score
+  - rating
+  - summary
+  - comebacks
+properties:
+  score:
+    type: integer
+    minimum: 0
+    maximum: 100
+    description: Berechneter Spannungswert dieser Evaluation auf einer Skala von 0 bis 100.
+    example: 74
+  rating:
+    $ref: '../../../common/schemas/EvaluationRating.yaml'
+  summary:
+    $ref: '../../../common/schemas/EvaluationSummaryDetail.yaml'
+  comebacks:
+    type: array
+    description: Alle qualifizierten Aufholjagden des Spiels (chronologisch nach Startzeitpunkt).
+    items:
+      $ref: './ComebackRun.yaml'

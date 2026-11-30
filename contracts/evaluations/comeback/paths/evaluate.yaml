@@ -1,0 +1,32 @@
+post:
+  summary: Spiel auf Aufholjagden (Comebacks) untersuchen
+  description: Analysiert das übergebene Play-by-Play einer Partie auf signifikante Aufholjagden beider Teams und berechnet daraus einen Spannungs-Score (0-100), ein Rating sowie eine strukturierte Zusammenfassung.
+  operationId: evaluateComeback
+  tags:
+    - Evaluations
+  requestBody:
+    required: true
+    description: Team-Kontext und vollständiges Play-by-Play des zu untersuchenden Spiels.
+    content:
+      application/json:
+        schema:
+          $ref: '../schemas/ComebackEvaluationRequest.yaml'
+  responses:
+    '200':
+      description: Erfolgreiche Auswertung der ComebackEvaluation.
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/ComebackEvaluation.yaml'
+    '400':
+      description: Ungültige oder unvollständige Eingabedaten im Request-Body (ProblemDetail RFC 9457).
+      content:
+        application/problem+json:
+          schema:
+            $ref: '../../../connectors/interface/v2/schemas/ProblemDetail.yaml'
+    '500':
+      description: Unerwarteter interner Serverfehler (ProblemDetail RFC 9457).
+      content:
+        application/problem+json:
+          schema:
+            $ref: '../../../connectors/interface/v2/schemas/ProblemDetail.yaml'

@@ -52,6 +52,11 @@ const APIs = [
     id: 'nbahon-evaluation-streak',
     title: 'Streak Evaluation API',
     entry: path.join(rootDir, 'contracts', 'evaluations', 'streak', 'openapi.yaml')
+  },
+  {
+    id: 'nbahon-evaluation-comeback',
+    title: 'Comeback Evaluation API',
+    entry: path.join(rootDir, 'contracts', 'evaluations', 'comeback', 'openapi.yaml')
   }
 ];
 

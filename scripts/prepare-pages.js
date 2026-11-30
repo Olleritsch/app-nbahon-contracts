@@ -36,6 +36,13 @@ const APIs = [
     description: 'Evaluation-Microservice zur Ermittlung von Serien-, Momentum- und Head-to-Head-Spannungsfaktoren vor Spielbeginn.',
     entry: path.join(rootDir, 'contracts', 'evaluations', 'streak', 'openapi.yaml'),
     docsSubdir: 'evaluation-streak'
+  },
+  {
+    id: 'nbahon-evaluation-comeback',
+    name: 'Comeback Evaluation API',
+    description: 'Evaluation-Microservice zur Ermittlung von Aufholjagden (Comebacks) im Spielverlauf auf Basis von Rückstand, Annäherung, Tempo und Spielphase.',
+    entry: path.join(rootDir, 'contracts', 'evaluations', 'comeback', 'openapi.yaml'),
+    docsSubdir: 'evaluation-comeback'
   }
 ];
 

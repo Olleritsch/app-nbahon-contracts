@@ -1,0 +1,49 @@
+type: object
+description: Klassifiziertes Spielerprofil inklusive Spieler-Tier, Nationalität, Verfügbarkeitsstatus und Saison-Kennzahlen.
+required:
+  - playerId
+  - name
+  - team
+  - tier
+  - availabilityStatus
+properties:
+  playerId:
+    type: string
+    description: Eindeutige kanonische Spieler-ID.
+    example: "647935"
+  name:
+    type: string
+    description: Vollständiger Name des Spielers.
+    example: "Luka Doncic"
+  team:
+    $ref: '../../../common/schemas/TeamAbbreviation.yaml'
+  tier:
+    $ref: './PlayerTier.yaml'
+  nationality:
+    type: string
+    description: Nationalität bzw. Herkunftsland des Spielers (falls bekannt).
+    example: "Slovenia"
+  availabilityStatus:
+    $ref: './PlayerAvailabilityStatus.yaml'
+  mvpRaceRank:
+    type: integer
+    minimum: 1
+    description: Optionaler MVP-Race-Rang (1..10), sofern der Spieler zu den Top-10-MVP-Kandidaten zählt.
+    example: 3
+  ppg:
+    type: number
+    format: double
+    minimum: 0
+    description: Aktuelle Punkte pro Spiel (falls verfügbar).
+    example: 29.4
+  mpg:
+    type: number
+    format: double
+    minimum: 0
+    description: Aktuelle Minuten pro Spiel (falls verfügbar).
+    example: 36.1
+  gamesPlayed:
+    type: integer
+    minimum: 0
+    description: Anzahl absolvierter Saisonspiele (falls verfügbar).
+    example: 18

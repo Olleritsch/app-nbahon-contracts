@@ -1,0 +1,59 @@
+type: object
+description: Eingabedaten für die Durchführung der PlayerStorylineEvaluation eines NBA-Spiels.
+required:
+  - gameDate
+  - gameStatus
+  - homeTeam
+  - awayTeam
+  - homeRoster
+  - awayRoster
+  - homeTeamSeasonHistories
+  - awayTeamSeasonHistories
+properties:
+  gameDate:
+    type: string
+    format: date
+    description: Kalendertag des zu bewertenden Spiels im ISO-8601 Format (YYYY-MM-DD).
+    example: "2026-11-30"
+  gameStatus:
+    $ref: '../../../connectors/interface/v2/schemas/GameStatus.yaml'
+  homeTeam:
+    $ref: '../../../connectors/interface/v2/schemas/Team.yaml'
+  awayTeam:
+    $ref: '../../../connectors/interface/v2/schemas/Team.yaml'
+  homeRoster:
+    type: array
+    description: Aktueller aktiver Kader des Heimteams.
+    items:
+      $ref: '../../../connectors/interface/v2/schemas/RosterPlayer.yaml'
+  awayRoster:
+    type: array
+    description: Aktueller aktiver Kader des Auswärtsteams.
+    items:
+      $ref: '../../../connectors/interface/v2/schemas/RosterPlayer.yaml'
+  homeTeamSeasonHistories:
+    type: array
+    description: Aggregierte Saison-Historien des Heimteams (aktuelle Saison sowie bis zu N Vorsaisons).
+    items:
+      $ref: '../../../connectors/interface/v2/schemas/TeamSeasonPlayerHistory.yaml'
+  awayTeamSeasonHistories:
+    type: array
+    description: Aggregierte Saison-Historien des Auswärtsteams (aktuelle Saison sowie bis zu N Vorsaisons).
+    items:
+      $ref: '../../../connectors/interface/v2/schemas/TeamSeasonPlayerHistory.yaml'
+  boxscore:
+    $ref: '../../../connectors/interface/v2/schemas/Boxscore.yaml'
+  projection:
+    $ref: '../../../connectors/interface/v2/schemas/GameProjection.yaml'
+  leagueNationalityCounts:
+    type: object
+    description: Optionale Map von Nationalitätsname (z. B. Slovenia, Germany) auf die Gesamtzahl aktiver NBA-Spieler dieser Nationalität.
+    additionalProperties:
+      type: integer
+      minimum: 0
+  leagueMvpRaceRanks:
+    type: object
+    description: Optionale Map von Spieler-ID auf automatisch berechneten Liga-MVP-Race-Rang (1..10) aus dem 24h-Liga-Snapshot.
+    additionalProperties:
+      type: integer
+      minimum: 1

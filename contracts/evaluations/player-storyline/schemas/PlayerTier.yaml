@@ -1,0 +1,8 @@
+type: string
+description: Kategorisierte sportliche Bedeutung eines Spielers für die Gewichtung von Storylines.
+enum:
+  - SUPERSTAR
+  - STAR
+  - ROLE_PLAYER
+  - BENCH
+example: SUPERSTAR

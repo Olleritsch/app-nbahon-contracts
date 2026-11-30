@@ -1,0 +1,22 @@
+type: object
+description: Erwartete Spieler-Rotation und projizierte Einsatzzeiten beider Teams vor Tip-Off.
+required:
+  - homeTeam
+  - awayTeam
+  - homePlayers
+  - awayPlayers
+properties:
+  homeTeam:
+    $ref: '../../../../common/schemas/TeamAbbreviation.yaml'
+  awayTeam:
+    $ref: '../../../../common/schemas/TeamAbbreviation.yaml'
+  homePlayers:
+    type: array
+    description: Projizierte aktive Spieler des Heimteams.
+    items:
+      $ref: './ProjectedPlayer.yaml'
+  awayPlayers:
+    type: array
+    description: Projizierte aktive Spieler des Auswärtsteams.
+    items:
+      $ref: './ProjectedPlayer.yaml'

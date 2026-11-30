@@ -1,0 +1,32 @@
+post:
+  summary: Spiel auf besondere Spieler-Storylines vor Tip-Off untersuchen
+  description: Analysiert beteiligte Spieler beider Teams, historische Team-Zugehörigkeiten, Saison-Leistungen, Liga-Kontext sowie kuratierte Beziehungen auf Revenge Games, MVP-/Superstar-Duelle, Geschwisterduelle, Rivalitäten, ehemalige Co-Stars, Draft-Class-Clashes und Nationalitäten-Begegnungen (100 % spoilerfrei).
+  operationId: evaluatePlayerStoryline
+  tags:
+    - Evaluations
+  requestBody:
+    required: true
+    description: Spieltag, Spielstatus, Kader, Team-Saison-Historien sowie optionale Boxscores, Pre-Game-Projektionen und Liga-Referenzdaten.
+    content:
+      application/json:
+        schema:
+          $ref: '../schemas/PlayerStorylineEvaluationRequest.yaml'
+  responses:
+    '200':
+      description: Erfolgreiche Auswertung der PlayerStorylineEvaluation.
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/PlayerStorylineEvaluation.yaml'
+    '400':
+      description: Ungültige oder unvollständige Eingabedaten im Request-Body (ProblemDetail RFC 9457).
+      content:
+        application/problem+json:
+          schema:
+            $ref: '../../../connectors/interface/v2/schemas/ProblemDetail.yaml'
+    '500':
+      description: Unerwarteter interner Serverfehler (ProblemDetail RFC 9457).
+      content:
+        application/problem+json:
+          schema:
+            $ref: '../../../connectors/interface/v2/schemas/ProblemDetail.yaml'

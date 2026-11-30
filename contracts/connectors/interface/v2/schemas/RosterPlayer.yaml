@@ -1,0 +1,46 @@
+type: object
+description: Einzelner Spieler innerhalb eines NBA-Team-Kaders inklusive eindeutiger Spieler-ID, Nationalität und Saison-Kennzahlen.
+required:
+  - playerId
+  - name
+properties:
+  playerId:
+    type: string
+    description: Eindeutige kanonische Spieler-ID des Datenproviders (z. B. numerische NatStat-Spieler-ID).
+    example: "647935"
+  name:
+    type: string
+    description: Vollständiger Name des Spielers.
+    example: "Luka Doncic"
+  shortName:
+    type: string
+    description: Kurzname des Spielers (z. B. L. Doncic).
+    example: "L. Doncic"
+  position:
+    type: string
+    description: Spielposition (z. B. G, F, C).
+    example: "G"
+  nationality:
+    type: string
+    description: Nationalität bzw. Herkunftsland des Spielers (z. B. Slovenia, Germany, United States).
+    example: "Slovenia"
+  dateOfBirth:
+    type: string
+    format: date
+    description: Geburtsdatum des Spielers im Format YYYY-MM-DD.
+    example: "1999-02-28"
+  seasonGames:
+    type: integer
+    minimum: 0
+    description: Anzahl absolvierter Saisonspiele in der laufenden Saison.
+    example: 18
+  pcr:
+    type: number
+    format: double
+    description: Provider-Leistungsindex der laufenden Saison (z. B. NatStat Player Contribution Rating).
+    example: 271.7
+  pcrRank:
+    type: integer
+    minimum: 1
+    description: Ligaweiter Rang anhand des Provider-Leistungsindex (niedriger = besser).
+    example: 28

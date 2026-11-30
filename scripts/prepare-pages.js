@@ -43,6 +43,13 @@ const APIs = [
     description: 'Evaluation-Microservice zur Ermittlung von Aufholjagden (Comebacks) im Spielverlauf auf Basis von Rückstand, Annäherung, Tempo und Spielphase.',
     entry: path.join(rootDir, 'contracts', 'evaluations', 'comeback', 'openapi.yaml'),
     docsSubdir: 'evaluation-comeback'
+  },
+  {
+    id: 'nbahon-evaluation-player-storyline',
+    name: 'PlayerStoryline Evaluation API',
+    description: 'Evaluation-Microservice zur Ermittlung spielerbezogener Pre-Game-Storylines (Revenge Games, MVP-/Superstar-Duelle, Geschwisterduelle, Rivalitäten, Ex-Co-Stars, Draft-Class-Clashes und Nationalitäten-Begegnungen).',
+    entry: path.join(rootDir, 'contracts', 'evaluations', 'player-storyline', 'openapi.yaml'),
+    docsSubdir: 'evaluation-player-storyline'
   }
 ];
 

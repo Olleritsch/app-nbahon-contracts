@@ -1,0 +1,28 @@
+type: object
+description: Kompakte Teilnahme-Zusammenfassung eines einzelnen abgeschlossenen NBA-Spiels innerhalb einer Team-Saison-Historie (spoilerfrei ohne Spielstand).
+required:
+  - gameDate
+  - homeTeam
+  - awayTeam
+  - teamPlayerIds
+  - opponentPlayerIds
+properties:
+  gameDate:
+    type: string
+    format: date
+    description: Kalendertag der Partie im Format YYYY-MM-DD.
+    example: "2026-01-24"
+  homeTeam:
+    $ref: '../../../../common/schemas/TeamAbbreviation.yaml'
+  awayTeam:
+    $ref: '../../../../common/schemas/TeamAbbreviation.yaml'
+  teamPlayerIds:
+    type: array
+    description: Liste der Spieler-IDs des abgefragten Teams, die in dieser Partie eingesetzt wurden.
+    items:
+      type: string
+  opponentPlayerIds:
+    type: array
+    description: Liste der Spieler-IDs des gegnerischen Teams, die in dieser Partie eingesetzt wurden.
+    items:
+      type: string

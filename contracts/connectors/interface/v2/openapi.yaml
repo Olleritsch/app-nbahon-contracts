@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: nbahon Connector Interface API Contracts
-  version: 2.4.0
+  version: 2.5.0
   description: Standardisiertes Downstream-Connector-Interface (SPI) des nbahon-Ökosystems. Jeder Konnektor implementiert dieses Interface als Anti-Corruption Layer.
   contact:
     name: Oliver (@Olleritsch)
@@ -22,6 +22,10 @@ paths:
     $ref: './paths/gameday.yaml'
   /api/gamedays/{date}/playbyplay:
     $ref: './paths/gameday-playbyplay.yaml'
+  /api/gamedays/{date}/boxscores:
+    $ref: './paths/gameday-boxscores.yaml'
+  /api/gamedays/{date}/projections:
+    $ref: './paths/gameday-projections.yaml'
   /api/gamedays/{date}/games/{matchup}:
     $ref: './paths/game.yaml'
   /api/gamedays/{date}/games/{matchup}/boxscore:
@@ -30,8 +34,12 @@ paths:
     $ref: './paths/playbyplay.yaml'
   /api/teams:
     $ref: './paths/teams.yaml'
+  /api/teams/{abbreviation}/roster:
+    $ref: './paths/team-roster.yaml'
   /api/teams/{abbreviation}/seasons/{season}/games:
     $ref: './paths/team-season-games.yaml'
+  /api/teams/{abbreviation}/seasons/{season}/player-history:
+    $ref: './paths/team-season-player-history.yaml'
 
 components:
   schemas:
@@ -39,8 +47,26 @@ components:
       $ref: './schemas/Gameday.yaml'
     GamedayPlayByPlay:
       $ref: './schemas/GamedayPlayByPlay.yaml'
+    GamedayBoxscores:
+      $ref: './schemas/GamedayBoxscores.yaml'
+    GamedayProjections:
+      $ref: './schemas/GamedayProjections.yaml'
+    GameProjection:
+      $ref: './schemas/GameProjection.yaml'
+    ProjectedPlayer:
+      $ref: './schemas/ProjectedPlayer.yaml'
+    TeamRoster:
+      $ref: './schemas/TeamRoster.yaml'
+    RosterPlayer:
+      $ref: './schemas/RosterPlayer.yaml'
     TeamSeasonGames:
       $ref: './schemas/TeamSeasonGames.yaml'
+    TeamSeasonPlayerHistory:
+      $ref: './schemas/TeamSeasonPlayerHistory.yaml'
+    SeasonPlayerStats:
+      $ref: './schemas/SeasonPlayerStats.yaml'
+    SeasonGameParticipants:
+      $ref: './schemas/SeasonGameParticipants.yaml'
     Game:
       $ref: './schemas/Game.yaml'
     GameStatus:

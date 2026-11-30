@@ -1,0 +1,16 @@
+type: object
+description: Pre-Game-Spieler-Projektionen aller verfügbaren Partien eines NBA-Spieltags, indiziert nach normalisiertem Matchup-Kürzel (AWAY@HOME).
+required:
+  - date
+  - games
+properties:
+  date:
+    type: string
+    format: date
+    description: Kalendertag des Spieltags im Format YYYY-MM-DD.
+    example: "2026-11-30"
+  games:
+    type: object
+    description: Map von normalisiertem Matchup-Kürzel (AWAY@HOME, z. B. BOS@DAL) auf die Pre-Game-Projektion der Partie.
+    additionalProperties:
+      $ref: './GameProjection.yaml'

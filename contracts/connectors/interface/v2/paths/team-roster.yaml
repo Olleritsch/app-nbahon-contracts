@@ -1,0 +1,32 @@
+get:
+  summary: Aktuellen Kader (Roster) eines NBA-Teams abrufen
+  description: Liefert alle aktiven Spieler eines NBA-Teams inklusive eindeutiger Spieler-ID, Nationalität, Position und NatStat-Saison-Kennzahlen (PCR / PCR-Rank).
+  operationId: getTeamRoster
+  tags:
+    - Teams
+  parameters:
+    - name: abbreviation
+      in: path
+      required: true
+      description: Kanonisches 3-Buchstaben-Kürzel des NBA-Teams (z. B. LAL, DAL, ORL).
+      schema:
+        $ref: '../../../../common/schemas/TeamAbbreviation.yaml'
+  responses:
+    '200':
+      description: Erfolgreiche Rückgabe des Team-Kaders.
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/TeamRoster.yaml'
+    '400':
+      description: Ungültiges Team-Kürzel (ProblemDetail RFC 9457).
+      content:
+        application/problem+json:
+          schema:
+            $ref: '../schemas/ProblemDetail.yaml'
+    '500':
+      description: Unerwarteter interner Serverfehler (ProblemDetail RFC 9457).
+      content:
+        application/problem+json:
+          schema:
+            $ref: '../schemas/ProblemDetail.yaml'

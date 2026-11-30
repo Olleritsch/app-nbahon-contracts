@@ -1,0 +1,68 @@
+type: object
+description: Aggregierte Saison-Durchschnittsstatistiken eines Spielers für ein bestimmtes NBA-Team innerhalb einer Saison.
+required:
+  - playerId
+  - name
+  - gamesPlayed
+  - gamesStarted
+  - ppg
+  - rpg
+  - apg
+  - spg
+  - bpg
+  - mpg
+properties:
+  playerId:
+    type: string
+    description: Eindeutige kanonische Spieler-ID.
+    example: "647935"
+  name:
+    type: string
+    description: Vollständiger Name des Spielers.
+    example: "Luka Doncic"
+  gamesPlayed:
+    type: integer
+    minimum: 0
+    description: Anzahl absolvierter Spiele für dieses Team in der Saison.
+    example: 22
+  gamesStarted:
+    type: integer
+    minimum: 0
+    description: Anzahl Spiele als Starter für dieses Team in der Saison.
+    example: 22
+  ppg:
+    type: number
+    format: double
+    minimum: 0
+    description: Punkte pro Spiel (Points Per Game).
+    example: 28.4
+  rpg:
+    type: number
+    format: double
+    minimum: 0
+    description: Rebounds pro Spiel (Rebounds Per Game).
+    example: 8.3
+  apg:
+    type: number
+    format: double
+    minimum: 0
+    description: Assists pro Spiel (Assists Per Game).
+    example: 7.9
+  spg:
+    type: number
+    format: double
+    minimum: 0
+    description: Steals pro Spiel (Steals Per Game).
+    example: 1.5
+  bpg:
+    type: number
+    format: double
+    minimum: 0
+    description: Blocks pro Spiel (Blocks Per Game).
+    example: 0.6
+  mpg:
+    type: number
+    format: double
+    minimum: 0
+    description: Gespielte Minuten pro Spiel (Minutes Per Game).
+    example: 36.2

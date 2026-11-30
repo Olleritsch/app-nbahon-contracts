@@ -1,0 +1,27 @@
+type: object
+description: Aktueller aktiver Kader (Roster) eines NBA-Teams inklusive Spieler-Stammdaten und Saison-Kennzahlen.
+required:
+  - team
+  - players
+properties:
+  team:
+    $ref: '../../../../common/schemas/TeamAbbreviation.yaml'
+  season:
+    type: integer
+    description: NBA-Saisonjahr der zugeordneten Saison-Kennzahlen (z. B. 2027 für 2026/27).
+    example: 2027
+  teamWins:
+    type: integer
+    minimum: 0
+    description: Optionale aktuelle Saison-Siege des Teams (falls vom Provider geliefert).
+    example: 16
+  teamLosses:
+    type: integer
+    minimum: 0
+    description: Optionale aktuelle Saison-Niederlagen des Teams (falls vom Provider geliefert).
+    example: 4
+  players:
+    type: array
+    description: Liste der aktiven Spieler im Kader des Teams.
+    items:
+      $ref: './RosterPlayer.yaml'

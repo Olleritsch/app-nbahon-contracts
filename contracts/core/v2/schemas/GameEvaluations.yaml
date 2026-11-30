@@ -7,3 +7,5 @@ properties:
     $ref: './EvaluationSummary.yaml'
   comeback:
     $ref: './EvaluationSummary.yaml'
+  playerStoryline:
+    $ref: './EvaluationSummary.yaml'

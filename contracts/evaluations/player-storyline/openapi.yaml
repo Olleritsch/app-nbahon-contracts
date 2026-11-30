@@ -1,0 +1,67 @@
+openapi: 3.1.0
+info:
+  title: nbahon PlayerStoryline Evaluation API Contract
+  version: 1.0.0
+  description: Schnittstellenspezifikation des Evaluation-Microservice zur Ermittlung spielerbezogener Pre-Game-Storylines (Revenge Games, MVP-/Superstar-Duelle, Geschwisterduelle, Rivalitäten, ehemalige Co-Stars, Draft-Class-Clashes und Nationalitäten-Begegnungen) inklusive Personalisierungs-Metadaten.
+  contact:
+    name: Oliver (@Olleritsch)
+servers:
+  - url: http://localhost:8085
+    description: Lokale Entwicklung
+
+tags:
+  - name: Evaluations
+    description: Endpunkte zur Auswertung von Spieldaten hinsichtlich spezifischer Spannungsmerkmale
+
+paths:
+  /api/evaluations/player-storyline:
+    $ref: './paths/evaluate.yaml'
+
+components:
+  schemas:
+    PlayerStorylineEvaluationRequest:
+      $ref: './schemas/PlayerStorylineEvaluationRequest.yaml'
+    PlayerStorylineEvaluation:
+      $ref: './schemas/PlayerStorylineEvaluation.yaml'
+    DetectedStoryline:
+      $ref: './schemas/DetectedStoryline.yaml'
+    EvaluatedPlayerProfile:
+      $ref: './schemas/EvaluatedPlayerProfile.yaml'
+    PlayerTier:
+      $ref: './schemas/PlayerTier.yaml'
+    PlayerAvailabilityStatus:
+      $ref: './schemas/PlayerAvailabilityStatus.yaml'
+    EvaluationRating:
+      $ref: '../../common/schemas/EvaluationRating.yaml'
+    EvaluationSummaryDetail:
+      $ref: '../../common/schemas/EvaluationSummaryDetail.yaml'
+    EvaluationReason:
+      $ref: '../../common/schemas/EvaluationReason.yaml'
+    SpoilerLevel:
+      $ref: '../../common/schemas/SpoilerLevel.yaml'
+    GameStatus:
+      $ref: '../../connectors/interface/v2/schemas/GameStatus.yaml'
+    Team:
+      $ref: '../../connectors/interface/v2/schemas/Team.yaml'
+    TeamAbbreviation:
+      $ref: '../../common/schemas/TeamAbbreviation.yaml'
+    RosterPlayer:
+      $ref: '../../connectors/interface/v2/schemas/RosterPlayer.yaml'
+    TeamSeasonPlayerHistory:
+      $ref: '../../connectors/interface/v2/schemas/TeamSeasonPlayerHistory.yaml'
+    SeasonPlayerStats:
+      $ref: '../../connectors/interface/v2/schemas/SeasonPlayerStats.yaml'
+    SeasonGameParticipants:
+      $ref: '../../connectors/interface/v2/schemas/SeasonGameParticipants.yaml'
+    Boxscore:
+      $ref: '../../connectors/interface/v2/schemas/Boxscore.yaml'
+    TeamGameStats:
+      $ref: '../../connectors/interface/v2/schemas/TeamGameStats.yaml'
+    PlayerBoxscore:
+      $ref: '../../connectors/interface/v2/schemas/PlayerBoxscore.yaml'
+    GameProjection:
+      $ref: '../../connectors/interface/v2/schemas/GameProjection.yaml'
+    ProjectedPlayer:
+      $ref: '../../connectors/interface/v2/schemas/ProjectedPlayer.yaml'
+    ProblemDetail:
+      $ref: '../../connectors/interface/v2/schemas/ProblemDetail.yaml'

@@ -1,0 +1,44 @@
+type: object
+description: Aggregierte Spieler-Saison-Statistiken und kompakte Spielteilnahme-Historie eines NBA-Teams für eine Saison.
+required:
+  - team
+  - season
+  - teamGamesPlayed
+  - teamWins
+  - teamLosses
+  - players
+  - games
+properties:
+  team:
+    $ref: '../../../../common/schemas/TeamAbbreviation.yaml'
+  season:
+    type: integer
+    minimum: 1947
+    maximum: 2100
+    description: NBA-Saisonjahr (Endjahr der Saison, z. B. 2025 für 2024/25).
+    example: 2025
+  teamGamesPlayed:
+    type: integer
+    minimum: 0
+    description: Anzahl abgeschlossener Saisonspiele dieses Teams in dieser Saison.
+    example: 82
+  teamWins:
+    type: integer
+    minimum: 0
+    description: Anzahl gewonnener Saisonspiele dieses Teams in dieser Saison.
+    example: 48
+  teamLosses:
+    type: integer
+    minimum: 0
+    description: Anzahl verlorener Saisonspiele dieses Teams in dieser Saison.
+    example: 34
+  players:
+    type: array
+    description: Aggregierte Saison-Durchschnittswerte aller Spieler, die für dieses Team in der Saison eingesetzt wurden.
+    items:
+      $ref: './SeasonPlayerStats.yaml'
+  games:
+    type: array
+    description: Chronologische Liste aller abgeschlossenen Saisonspiele dieses Teams mit den eingesetzten Spieler-IDs beider Mannschaften.
+    items:
+      $ref: './SeasonGameParticipants.yaml'

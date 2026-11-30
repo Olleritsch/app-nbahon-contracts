@@ -1,0 +1,43 @@
+type: object
+description: Projizierter Einsatz eines einzelnen Spielers vor Tip-Off.
+required:
+  - playerId
+  - name
+  - projectedMinutes
+properties:
+  playerId:
+    type: string
+    description: Eindeutige kanonische Spieler-ID.
+    example: "647935"
+  name:
+    type: string
+    description: Vollständiger Name des Spielers.
+    example: "Luka Doncic"
+  position:
+    type: string
+    description: Spielposition.
+    example: "G"
+  projectedMinutes:
+    type: number
+    format: double
+    minimum: 0
+    description: Projizierte Spielminuten.
+    example: 36.0
+  projectedPoints:
+    type: number
+    format: double
+    minimum: 0
+    description: Projizierte Punkte.
+    example: 29.0
+  projectedRebounds:
+    type: number
+    format: double
+    minimum: 0
+    description: Projizierte Rebounds.
+    example: 8.0
+  projectedAssists:
+    type: number
+    format: double
+    minimum: 0
+    description: Projizierte Assists.
+    example: 8.0

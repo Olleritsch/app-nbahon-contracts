@@ -1,0 +1,43 @@
+type: object
+description: Einzelne erkannte Spieler-Storyline mit Rohwert, endgültigem Punktebeitrag, beteiligten Spielerprofilen und strukturierten Detail-Attributen.
+required:
+  - type
+  - title
+  - description
+  - rawScore
+  - scoreImpact
+  - players
+properties:
+  type:
+    type: string
+    description: Maschinenlesbarer Storyline-Typ in UPPER_SNAKE_CASE (z. B. REVENGE_GAME_AWAY_RETURN, MVP_LADDER_CLASH, SIBLING_DUEL, NATIONALITY_CLASH).
+    example: "REVENGE_GAME_AWAY_RETURN"
+  title:
+    type: string
+    description: Kurzer, UI-tauglicher Titel der Storyline.
+    example: "Return to Dallas"
+  description:
+    type: string
+    description: Menschenlesbare, spoilerfreie Begründung der Storyline.
+    example: "Luka Doncic (LAL, Superstar) returns to Dallas for the 1st time after 6 seasons with DAL."
+  rawScore:
+    type: number
+    format: double
+    minimum: 0
+    description: Unaggregierter Einzel-Score dieser Storyline vor Diminishing-Returns und Deckelung.
+    example: 88.5
+  scoreImpact:
+    type: integer
+    minimum: 0
+    maximum: 100
+    description: Konkreter Punktebeitrag dieser Storyline zum Gesamtscore.
+    example: 81
+  players:
+    type: array
+    description: Beteiligte Spielerprofile dieser Storyline.
+    items:
+      $ref: './EvaluatedPlayerProfile.yaml'
+  attributes:
+    type: object
+    additionalProperties: true
+    description: Strukturierte Metadaten zur Storyline (z. B. formerTeam, meetingNumber, isAwayReturn, country, leaguePlayerCount, rarityTier, personalizationHintScore).

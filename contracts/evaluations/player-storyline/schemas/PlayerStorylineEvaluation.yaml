@@ -1,0 +1,29 @@
+type: object
+description: Ergebnis der PlayerStorylineEvaluation eines Spiels inklusive Spannungs-Score, Rating, strukturierter Zusammenfassung (mit Personalisierungs-Attributen in summary.reasons) sowie erkannten Storylines und Spielerprofilen.
+required:
+  - score
+  - rating
+  - summary
+  - storylines
+  - evaluatedPlayers
+properties:
+  score:
+    type: integer
+    minimum: 0
+    maximum: 100
+    description: Berechneter Spannungswert dieser Evaluation auf einer Skala von 0 bis 100.
+    example: 76
+  rating:
+    $ref: '../../../common/schemas/EvaluationRating.yaml'
+  summary:
+    $ref: '../../../common/schemas/EvaluationSummaryDetail.yaml'
+  storylines:
+    type: array
+    description: Geordnete Liste aller erkannten Spieler-Storylines inklusive Roh- und End-Score.
+    items:
+      $ref: './DetectedStoryline.yaml'
+  evaluatedPlayers:
+    type: array
+    description: Klassifizierte Spielerprofile aller relevanten Teilnehmer beider Teams.
+    items:
+      $ref: './EvaluatedPlayerProfile.yaml'

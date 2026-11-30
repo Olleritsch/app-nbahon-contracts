@@ -1,0 +1,11 @@
+type: string
+description: Verfügbarkeits- bzw. Einsatzstatus eines Spielers für das bewertete Spiel.
+enum:
+  - CONFIRMED_PLAYED
+  - PROJECTED_ACTIVE
+  - NOT_PROJECTED
+  - QUESTIONABLE
+  - DOUBTFUL
+  - OUT
+  - UNKNOWN
+example: PROJECTED_ACTIVE

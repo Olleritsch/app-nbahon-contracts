@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: nbahon Core BFF API Contracts
-  version: 2.2.0
+  version: 2.3.0
   description: Zentrale Frontend-Facing BFF-Schnittstelle des nbahon-Ökosystems.
   contact:
     name: Oliver (@Olleritsch)
@@ -18,6 +18,8 @@ paths:
     $ref: './paths/gamedays.yaml'
   /api/core/gamedays/{date}/games/{matchup}:
     $ref: './paths/games.yaml'
+  /api/core/gamedays/{date}/games/{matchup}/evaluations/{evaluator}:
+    $ref: './paths/game-evaluation.yaml'
 components:
   schemas:
     Gameday:
@@ -32,6 +34,8 @@ components:
       $ref: './schemas/Score.yaml'
     GameEvaluations:
       $ref: './schemas/GameEvaluations.yaml'
+    EvaluatorType:
+      $ref: './schemas/EvaluatorType.yaml'
     EvaluationSummary:
       $ref: './schemas/EvaluationSummary.yaml'
     EvaluationSummaryDetail:

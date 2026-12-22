@@ -1,0 +1,8 @@
+type: string
+description: Eindeutiger Kebab-Case-Bezeichner eines Evaluation-Microservices im nbahon-Ökosystem.
+example: game-winning-chance
+enum:
+  - game-winning-chance
+  - comeback
+  - streak
+  - player-storyline

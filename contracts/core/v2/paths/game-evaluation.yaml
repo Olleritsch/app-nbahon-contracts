@@ -1,0 +1,66 @@
+get:
+  summary: Einzelne Spiel-Evaluation abrufen
+  description: >-
+    Liefert das Ergebnis eines einzelnen Evaluation-Microservices für eine konkrete Partie.
+    Nutzt den zentralen Evaluator-Cache und hydriert benötigte Spieltagsdaten (z. B. Play-by-Play
+    oder Boxscores) effizient per Single-Flight-Bulk-Abruf. Liefert 204 No Content, wenn der
+    Evaluator für den aktuellen Spielstatus nicht anwendbar oder temporär nicht verfügbar ist.
+  operationId: getGameEvaluation
+  tags:
+    - Core Games
+  parameters:
+    - name: date
+      in: path
+      required: true
+      description: Kalendertag des Spieltags im Format YYYY-MM-DD.
+      schema:
+        type: string
+        format: date
+        example: '2026-10-21'
+    - name: matchup
+      in: path
+      required: true
+      description: Matchup-Identifier im Format AWAY@HOME (z.B. MIA@BOS).
+      schema:
+        type: string
+        pattern: '^[A-Z]{2,4}@[A-Z]{2,4}$'
+        example: 'MIA@BOS'
+    - name: evaluator
+      in: path
+      required: true
+      description: Eindeutiger Bezeichner des gewünschten Evaluation-Microservices.
+      schema:
+        $ref: '../schemas/EvaluatorType.yaml'
+  responses:
+    '200':
+      description: Evaluationsergebnis erfolgreich ermittelt.
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/EvaluationSummary.yaml'
+    '204':
+      description: Evaluator ist für dieses Spiel nicht anwendbar (z. B. Post-Game-Evaluator bei geplantem Spiel) oder temporär degradiert.
+    '400':
+      description: Ungültige Parameter (Datum, Matchup oder unbekannter Evaluator).
+      content:
+        application/problem+json:
+          schema:
+            $ref: '../schemas/ProblemDetail.yaml'
+    '404':
+      description: Spiel für diesen Spieltag und Matchup nicht gefunden.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '../schemas/ProblemDetail.yaml'
+    '500':
+      description: Interner Serverfehler.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '../schemas/ProblemDetail.yaml'
+    '502':
+      description: Downstream-Konnektor nicht erreichbar.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '../schemas/ProblemDetail.yaml'
